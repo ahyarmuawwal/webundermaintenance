@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sedang Dalam Pemeliharaan | Sistem Kami Segera Kembali</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Konfigurasi Kustom Tailwind & Animasi Halus -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e32',
+                            900: '#0f172a',
+                            950: '#080c17',
+                        }
+                    },
+                    animation: {
+                        'spin-slow': 'spin 14s linear infinite',
+                        'spin-reverse-slow': 'spin-reverse 10s linear infinite',
+                        'spin-fast': 'spin 6s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        'spin-reverse': {
+                            '0%': { transform: 'rotate(360deg)' },
+                            '100%': { transform: 'rotate(0deg)' },
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
+                            '50%': { opacity: '0.7', transform: 'scale(1.05)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar belakang pola grid halus */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+        }
+
+        /* Efek glassmorphism pada kartu utama */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(99, 102, 241, 0.18);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 40px rgba(79, 70, 229, 0.12);
+        }
+
+        /* Efek cahaya pada teks judul */
+        .text-glow {
+            text-shadow: 0 0 25px rgba(129, 140, 248, 0.35);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased min-h-screen flex flex-col justify-between relative overflow-x-hidden bg-grid-pattern selection:bg-indigo-500 selection:text-white">
+
+    <!-- Dekorasi Cahaya Ambient (Background Glows) -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl animate-pulse-glow"></div>
+        <div class="absolute top-1/2 -right-32 w-[28rem] h-[28rem] bg-cyan-500/15 rounded-full blur-3xl animate-pulse-glow" style="animation-delay: 2s;"></div>
+        <div class="absolute -bottom-24 left-1/3 w-80 h-80 bg-purple-600/15 rounded-full blur-3xl animate-pulse-glow" style="animation-delay: 1s;"></div>
+    </div>
+
+    <!-- Header Minimalis (Logo & Status Badge) -->
+    <header class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <!-- Ikon Brand / Sistem -->
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
+                </svg>
+            </div>
+            <div>
+                <span id="brand-name" class="font-bold text-lg tracking-tight text-white">WASD Labs service</span>
+            </div>
+        </div>
+
+        <!-- Badge Status Live -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-medium">
+            <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
+            </span>
+            <span>Sedang Dalam Perbaikan</span>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="relative z-10 flex-grow flex items-center justify-center px-4 sm:px-6 py-8 sm:py-12">
+        <div class="glass-card w-full max-w-2xl rounded-3xl p-8 sm:p-12 text-center transition-all duration-300">
+            
+            <!-- Ilustrasi SVG Animasi Roda Gigi (Interlocking Gears) -->
+            <div class="relative w-44 h-36 mx-auto mb-7 flex items-center justify-center animate-float">
+                <!-- Glow di belakang gears -->
+                <div class="absolute inset-4 bg-indigo-500/25 rounded-full blur-2xl"></div>
+                
+                <svg class="w-full h-full overflow-visible" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="gearGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#818cf8" />
+                            <stop offset="100%" stop-color="#4f46e5" />
+                        </linearGradient>
+                        <linearGradient id="gearGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#38bdf8" />
+                            <stop offset="100%" stop-color="#0284c7" />
+                        </linearGradient>
+                        <linearGradient id="gearGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#c084fc" />
+                            <stop offset="100%" stop-color="#7e22ce" />
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Roda Gigi Besar (Kiri Tengah) -->
+                    <g style="transform-origin: 76px 84px;" class="animate-spin-slow">
+                        <path d="M76 42L81 51C84.5 51.5 87.8 52.8 90.8 54.6L100 50.5L107.5 58L103.4 67.2C105.2 70.2 106.5 73.5 107 77L116 82V92L107 97C106.5 100.5 105.2 103.8 103.4 106.8L107.5 116L100 123.5L90.8 119.4C87.8 121.2 84.5 122.5 81 123L76 132H66L61 123C57.5 122.5 54.2 121.2 51.2 119.4L42 123.5L34.5 116L38.6 106.8C36.8 103.8 35.5 100.5 35 97L26 92V82L35 77C35.5 73.5 36.8 70.2 38.6 67.2L34.5 58L42 50.5L51.2 54.6C54.2 52.8 57.5 51.5 61 51L66 42H76Z" 
+                              fill="url(#gearGrad1)" fill-opacity="0.2" stroke="url(#gearGrad1)" stroke-width="2.5" stroke-linejoin="round"/>
+                        <circle cx="71" cy="87" r="18" fill="#0f172a" stroke="url(#gearGrad1)" stroke-width="2.5"/>
+                        <circle cx="71" cy="87" r="7" fill="url(#gearGrad1)"/>
+                    </g>
+
+                    <!-- Roda Gigi Sedang (Kanan Atas - Berputar Berlawanan) -->
+                    <g style="transform-origin: 132px 56px;" class="animate-spin-reverse-slow">
+                        <path d="M135 28L138.5 34.5C141 35 143.3 36 145.4 37.3L152 34.5L157.5 40L154.7 46.6C156 48.7 157 51 157.5 53.5L164 57V64L157.5 67.5C157 70 156 72.3 154.7 74.4L157.5 81L152 86.5L145.4 83.7C143.3 85 141 86 138.5 86.5L135 93H128L124.5 86.5C122 86 119.7 85 117.6 83.7L111 86.5L105.5 81L108.3 74.4C107 72.3 106 70 105.5 67.5L99 64V57L105.5 53.5C106 51 107 48.7 108.3 46.6L105.5 40L111 34.5L117.6 37.3C119.7 36 122 35 124.5 34.5L128 28H135Z" 
+                              fill="url(#gearGrad2)" fill-opacity="0.2" stroke="url(#gearGrad2)" stroke-width="2.2" stroke-linejoin="round"/>
+                        <circle cx="131.5" cy="60.5" r="12" fill="#0f172a" stroke="url(#gearGrad2)" stroke-width="2.2"/>
+                        <circle cx="131.5" cy="60.5" r="4.5" fill="url(#gearGrad2)"/>
+                    </g>
+
+                    <!-- Roda Gigi Kecil (Kanan Bawah) -->
+                    <g style="transform-origin: 128px 115px;" class="animate-spin-fast">
+                        <path d="M130.5 95L133 99.8C134.8 100.2 136.5 100.9 138 101.8L142.8 99.8L146.8 103.8L144.8 108.6C145.7 110.1 146.4 111.8 146.8 113.6L151.6 116.1V121.3L146.8 123.8C146.4 125.6 145.7 127.3 144.8 128.8L146.8 133.6L142.8 137.6L138 135.6C136.5 136.5 134.8 137.2 133 137.6L130.5 142.4H125.3L122.8 137.6C121 137.2 119.3 136.5 117.8 135.6L113 137.6L109 133.6L111 128.8C110.1 127.3 109.4 125.6 109 123.8L104.2 121.3V116.1L109 113.6C109.4 111.8 110.1 110.1 111 108.6L109 103.8L113 99.8L117.8 101.8C119.3 100.9 121 100.2 122.8 99.8L125.3 95H130.5Z" 
+                              fill="url(#gearGrad3)" fill-opacity="0.2" stroke="url(#gearGrad3)" stroke-width="2" stroke-linejoin="round"/>
+                        <circle cx="127.9" cy="118.7" r="8.5" fill="#0f172a" stroke="url(#gearGrad3)" stroke-width="2"/>
+                        <circle cx="127.9" cy="118.7" r="3" fill="url(#gearGrad3)"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Judul & Deskripsi Utama -->
+            <h1 class="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-4 text-glow">
+                Situs Sedang Dalam <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-300 to-indigo-400">Pemeliharaan</span>
+            </h1>
+            <p class="text-slate-400 text-sm sm:text-base md:text-lg max-w-lg mx-auto leading-relaxed mb-9">
+                Kami sedang melakukan peningkatan sistem untuk memberikan pengalaman yang lebih baik. Silakan kembali beberapa saat lagi.
+            </p>
+
+            <!-- Tombol Kontak Cepat -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                <!-- Tombol Kontak WhatsApp -->
+                <a id="btn-whatsapp" href="https://wa.me/6281234567890?text=Halo%20Tim%20Support,%20saya%20ingin%20menanyakan%20status%20pemeliharaan%20website." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700/80 hover:border-emerald-500/50 text-slate-200 hover:text-emerald-300 font-medium text-sm shadow-lg shadow-slate-950/50 transition-all duration-200">
+                    <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                    </svg>
+                    <span>WhatsApp Support</span>
+                </a>
+
+                <!-- Tombol Kontak Email -->
+                <a id="btn-email" href="mailto:support@domainanda.com?subject=Pertanyaan%20Status%20Maintenance" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-500/50 text-slate-200 hover:text-cyan-300 font-medium text-sm shadow-lg shadow-slate-950/50 transition-all duration-200">
+                    <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                    <span>Email Bantuan</span>
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 pb-6 sm:pb-8 text-center sm:flex sm:items-center sm:justify-between text-xs text-slate-500">
+        <p>&copy; <span id="year">2026</span> <span id="footer-brand">WASD Labs service</span>. Hak Cipta Dilindungi.</p>
+        <p class="mt-1 sm:mt-0 font-mono text-slate-500">Kode Status: <span class="text-amber-400/80">503 Service Unavailable</span></p>
+    </footer>
+
+    <!-- Script Konfigurasi Mudah -->
+    <script>
+        /**
+         * ============================================================================
+         * KONFIGURASI MUDAH (KUSTOMISASI DI SINI UNTUK BERBAGAI WEBSITE/HALAMAN)
+         * ============================================================================
+         */
+        const MAINTENANCE_CONFIG = {
+            brandName: "WASD Labs service",              // Nama website / perusahaan Anda
+            whatsappNumber: "6281234567890",            // Nomor WhatsApp (format internasional tanpa +)
+            supportEmail: "support@domainanda.com"      // Alamat Email Support
+        };
+
+        // Inisialisasi Konten Dinamis saat Halaman Dimuat
+        document.addEventListener("DOMContentLoaded", () => {
+            // Set Tahun & Nama Brand
+            document.getElementById("year").textContent = new Date().getFullYear();
+            document.getElementById("brand-name").textContent = MAINTENANCE_CONFIG.brandName;
+            document.getElementById("footer-brand").textContent = MAINTENANCE_CONFIG.brandName;
+
+            // Set Link Kontak Cepat
+            const waText = encodeURIComponent(`Halo Tim Support ${MAINTENANCE_CONFIG.brandName}, saya ingin menanyakan info pemeliharaan website.`);
+            document.getElementById("btn-whatsapp").href = `https://wa.me/${MAINTENANCE_CONFIG.whatsappNumber}?text=${waText}`;
+            document.getElementById("btn-email").href = `mailto:${MAINTENANCE_CONFIG.supportEmail}?subject=Info%20Maintenance%20${encodeURIComponent(MAINTENANCE_CONFIG.brandName)}`;
+        });
+    </script>
+</body>
+</html>
